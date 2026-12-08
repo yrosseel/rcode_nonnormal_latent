@@ -32,6 +32,7 @@ from anywhere, for example `Rscript sim_S3.R`.
 | `validate_bcm.R` | checks of `bcm.R`: analytic gradient against `numDeriv`, parameter recovery, LR test | — |
 | `replica_entreetoets.R` | synthetic replica of the Entreetoets latent regression (16,000 students, 2 × 60 items), models M0–M5 on both item blocks | Section 6.1, Figures 2–3 |
 | `glmm_epilepsy.R` | Poisson mixed model with a BCM random intercept for the epilepsy data (`MASS::epil`), adaptive Gauss–Hermite quadrature | Section 6.2, Table 4 |
+| `quadrature_nodes.R` | effect of the number of Gauss–Hermite nodes (48–360) on model M5, for the replica and for a variant with stronger skew | Section 4.3 |
 | `compute_c.R` | exact inflation factor *c* of the plug-in LR test with CML-estimated item parameters, and the efficient information for lambda | Corollary 1, Sections 4.5, 6.1, 7 |
 | `validate_c_mc.R` | Monte Carlo validation of `compute_c.R` | Section 6.1 |
 | `sim_S1S2.R` | simulation studies S1 (size, power, recovery) and S2 (misspecified normal model) | Section 7, Table 5 |
@@ -46,6 +47,7 @@ be checked without re-running the simulations.
 | file | written by |
 |---|---|
 | `replica_results.rds`, `replica_log.txt` | `replica_entreetoets.R` |
+| `quadrature_nodes_log.txt` | `quadrature_nodes.R` |
 | `entreetoets_fake.csv`, `entreetoets_fake_items.csv` | `replica_entreetoets.R` (the synthetic data set itself: 16,000 rows × id, girl, 120 item responses, generating `theta_true`; and the item parameters per block) |
 | `epil_results.rds` | `glmm_epilepsy.R` |
 | `compute_c_results.rds`, `validate_c_mc_log.txt` | `compute_c.R`, `validate_c_mc.R` |
@@ -73,9 +75,11 @@ with the same settings regenerates the same data sets.
 
 `fit_bcm()` integrates over the basic normal variable with a fixed Gauss–Hermite rule
 (`nq` nodes). Default node counts of other software (20–50) are **not** enough for this
-model: on the synthetic replica, model M5 with 48 nodes has the boys' scale and skewness off
-by 3.6 and 4.4 standard errors and the LR statistic against M0 off by 14%; 96 nodes still
-leave λ one SE short; 180 and 360 nodes agree to three decimals. The error oscillates in the
+model (`quadrature_nodes.R`): on the synthetic replica (λ = 0.17/0.06), model M5 with 48
+nodes has the regression coefficients off by about one standard error; with stronger skew
+(λ = −0.30/−0.20, same design) the boys' scale and skewness are off by 3.4 and 4.3 standard
+errors and the LR statistic against M0 by 14%, and 96 nodes still leave λ 0.8 SE short; 180
+and 360 nodes agree to three decimals. The error oscillates in the
 number of nodes, so "add nodes until it stabilizes" is a weak check.
 
 Why: of a 99-point rule only 45 nodes carry weight above 1e-12 (spacing 0.32 at the centre,

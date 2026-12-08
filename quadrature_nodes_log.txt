@@ -1,0 +1,36 @@
+
+===== replica (lambda = 0.17/0.06) =====
+nq = 360   LR(M5:M0) =   333.68  (+0.0%)
+           beta0 beta1  lnb1   lnb2 lambda1 lambda2
+est        1.007 0.069 0.029 -0.039    0.19   0.064
+diff_in_se 0.000 0.000 0.000  0.000    0.00   0.000
+nq = 180   LR(M5:M0) =   333.69  (+0.0%)
+           beta0 beta1  lnb1   lnb2 lambda1 lambda2
+est        1.007 0.069 0.029 -0.039   0.190   0.064
+diff_in_se 0.000 0.000 0.001  0.000   0.001   0.000
+nq =  96   LR(M5:M0) =   334.44  (+0.2%)
+            beta0 beta1  lnb1   lnb2 lambda1 lambda2
+est         1.007 0.070 0.029 -0.039   0.191   0.064
+diff_in_se -0.028 0.016 0.020  0.000   0.038   0.002
+nq =  48   LR(M5:M0) =   338.46  (+1.4%)
+           beta0  beta1  lnb1   lnb2 lambda1 lambda2
+est        1.018  0.052 0.031 -0.043   0.186   0.065
+diff_in_se 0.881 -1.005 0.262 -0.406  -0.396   0.063
+
+===== stronger skew (lambda = -0.30/-0.20) =====
+nq = 360   LR(M5:M0) =  1115.69  (+0.0%)
+           beta0 beta1 lnb1   lnb2 lambda1 lambda2
+est        1.009 0.068 0.04 -0.059  -0.278  -0.198
+diff_in_se 0.000 0.000 0.00  0.000   0.000   0.000
+nq = 180   LR(M5:M0) =  1115.69  (-0.0%)
+            beta0 beta1  lnb1   lnb2 lambda1 lambda2
+est         1.008 0.068 0.041 -0.059  -0.279  -0.198
+diff_in_se -0.057 0.043 0.145  0.004  -0.115  -0.006
+nq =  96   LR(M5:M0) =  1109.76  (-0.5%)
+            beta0 beta1   lnb1   lnb2 lambda1 lambda2
+est         1.009 0.068  0.033 -0.058  -0.269  -0.200
+diff_in_se -0.005 0.048 -0.697  0.051   0.824  -0.176
+nq =  48   LR(M5:M0) =   958.50  (-14.1%)
+            beta0  beta1   lnb1   lnb2 lambda1 lambda2
+est         1.002  0.055  0.009 -0.057  -0.228  -0.181
+diff_in_se -0.526 -0.706 -3.441  0.157   4.341   1.432

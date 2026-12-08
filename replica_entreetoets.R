@@ -1,7 +1,9 @@
 ## replica_entreetoets.R ----------------------------------------------------
 ## Synthetic replica of the Entreetoets latent regression design (paper §6.1).
 ## 120 items (blocks 1-60 = estimation, 61-120 = cross-validation),
-## n = 16,000, gender covariate, left-skew latent distribution.
+## n = 16,000, gender covariate, right-skew latent distribution (lambda > 0,
+## bounded from below), which is the direction implied by the misfit pattern
+## of the normal model in the original analysis (Verhelst, 2009, Figure 1).
 ## Fits M0-M5 on both item blocks; saves everything needed for the paper
 ## (deviance table, parameter tables, latent moments, predicted raw-score
 ## distributions, Pearson X2, parameter correlation matrix).
@@ -20,8 +22,11 @@ delta  <- c(seq(-2.5, 2.5, length.out = kblock)[sample(kblock)],
             seq(-2.5, 2.5, length.out = kblock)[sample(kblock)])
 ## truth: median regression a = 1.0 + 0.10 * girl; group scales/skews
 beta_t <- c(1.00, 0.10)
-b_t    <- c(1.05, 0.95)     # boys, girls
-lam_t  <- c(-0.30, -0.20)   # boys, girls  (skew to the left)
+## The sizes of lambda and of the group difference in b are chosen so that the
+## misfit of the normal model is of the same order as in the original analysis
+## (LR of M5 against M0 about 300; Pearson X2 of M0 a few hundred).
+b_t    <- c(1.03, 0.97)     # boys, girls
+lam_t  <- c(0.17, 0.06)     # boys, girls  (skew to the right)
 
 dat <- sim_bcm_data(n, alpha, delta, beta_t, b_t, lam_t, pgirl = 0.493,
                     seed = 20090115)
