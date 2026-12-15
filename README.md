@@ -1,10 +1,10 @@
-# R code: non-normal latent variables and random effects
+# R code: non-normal latent variables
 
 R code for the paper
 
 > N. D. Verhelst, Y. Rosseel and M. Vidal.
-> *Non-normal latent variables and random effects: transformations,
-> testability and likelihood inference.*
+> *Non-normal latent variables: transformations, testability and
+> likelihood inference.*
 
 The latent variable is a Box–Cox–Manly transformation of a standard normal
 variable, `theta = a + b * (exp(lambda * z) - 1) / lambda`, which gives a
