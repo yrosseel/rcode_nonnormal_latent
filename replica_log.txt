@@ -1,64 +1,58 @@
 [est] fitting M0 ...
-      logLik = -72248.79  (1.7s, converged: TRUE)
+      logLik = -83507.81  (7.9s, converged: TRUE)
 [est] fitting M1 ...
-      logLik = -72233.86  (2.1s, converged: TRUE)
+      logLik = -83493.87  (11.3s, converged: TRUE)
 [est] fitting M2 ...
-      logLik = -72121.54  (5.2s, converged: TRUE)
+      logLik = -83354.02  (14.4s, converged: TRUE)
 [est] fitting M3 ...
-      logLik = -72096.90  (3.5s, converged: TRUE)
+      logLik = -83338.67  (17.1s, converged: TRUE)
 [est] fitting M4 ...
-      logLik = -72113.62  (3.9s, converged: TRUE)
+      logLik = -83329.75  (18.5s, converged: TRUE)
 [est] fitting M5 ...
-      logLik = -72081.95  (8.1s, converged: TRUE)
-[xval] fitting M0 ...
-      logLik = -70896.69  (1.6s, converged: TRUE)
-[xval] fitting M1 ...
-      logLik = -70881.09  (2.1s, converged: TRUE)
-[xval] fitting M2 ...
-      logLik = -70772.13  (5.1s, converged: TRUE)
-[xval] fitting M3 ...
-      logLik = -70748.72  (3.5s, converged: TRUE)
-[xval] fitting M4 ...
-      logLik = -70763.40  (4.0s, converged: TRUE)
-[xval] fitting M5 ...
-      logLik = -70733.16  (8.0s, converged: TRUE)
+      logLik = -83320.43  (21.2s, converged: TRUE)
 
 ===== block est =====
 deviance differences from M0:
    M0    M1    M2    M3    M4    M5 
-  0.0  29.9 254.5 303.8 270.3 333.7 
+  0.0  27.9 307.6 338.3 356.1 374.8 
 latent moments:
     mean variance
-M0 1.099    0.981
-M1 1.099    0.982
-M2 1.106    1.019
-M3 1.102    1.020
-M4 1.106    1.018
-M5 1.107    1.026
-Pearson X2: M0 = 267.8, M5 = 41.1
-M5 estimates:
-     beta0  beta1   lnb1    lnb2 lambda1 lambda2
-est 1.0071 0.0693 0.0285 -0.0395  0.1905  0.0643
-se  0.0127 0.0176 0.0089  0.0087  0.0113  0.0111
-M2 max |param corr|: 0.667 
-
-===== block xval =====
-deviance differences from M0:
-   M0    M1    M2    M3    M4    M5 
-  0.0  31.2 249.1 296.0 266.6 327.1 
-latent moments:
+M0 0.243    0.059
+M1 0.243    0.059
+M2 0.246    0.062
+M3 0.247    0.062
+M4 0.246    0.062
+M5 0.246    0.062
+latent moments in the metric of the paper (geometric mean alpha = 1):
     mean variance
-M0 1.098    0.978
-M1 1.098    0.979
-M2 1.104    1.013
-M3 1.100    1.014
-M4 1.104    1.012
-M5 1.105    1.019
-Pearson X2: M0 = 264.3, M5 = 44.4
+M0 0.995    0.985
+M1 0.995    0.987
+M2 1.007    1.035
+M3 1.011    1.036
+M4 1.008    1.047
+M5 1.007    1.042
+raw scores: mean 40.90, skewness -0.418
+Pearson X2: M0 = 366.5, M5 = 43.7
 M5 estimates:
-     beta0  beta1   lnb1    lnb2 lambda1 lambda2
-est 1.0097 0.0641 0.0269 -0.0422  0.1850  0.0634
-se  0.0127 0.0176 0.0088  0.0087  0.0111  0.0111
-M2 max |param corr|: 0.668 
+     beta0   beta1    lnb1    lnb2 lambda1 lambda2
+est 0.2759 -0.0993 -1.3883 -1.4688  0.1218  0.1971
+se  0.0032  0.0044  0.0094  0.0095  0.0124  0.0123
+M2 parameter correlations:
+      [,1]  [,2] [,3]  [,4]
+[1,]  1.00 -0.68 0.12 -0.37
+[2,] -0.68  1.00 0.00  0.11
+[3,]  0.12  0.00 1.00  0.19
+[4,] -0.37  0.11 0.19  1.00
+M2 max |param corr|: 0.68 
+M5 parameter correlations:
+      [,1]  [,2]  [,3] [,4]  [,5]  [,6]
+[1,]  1.00 -0.73  0.12 0.00 -0.40  0.00
+[2,] -0.73  1.00 -0.09 0.15  0.30 -0.28
+[3,]  0.12 -0.09  1.00 0.00  0.23  0.00
+[4,]  0.00  0.15  0.00 1.00  0.00  0.14
+[5,] -0.40  0.30  0.23 0.00  1.00  0.00
+[6,]  0.00 -0.28  0.00 0.14  0.00  1.00
+M5 max |param corr|: 0.731 
+SE(beta0) M0..M5: 0.0028 0.00289 0.00298 0.00315 0.00307 0.00319 
 
 DONE

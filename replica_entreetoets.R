@@ -1,55 +1,66 @@
 ## replica_entreetoets.R ----------------------------------------------------
-## Synthetic replica of the Entreetoets latent regression design (paper §6.1).
-## 120 items (blocks 1-60 = estimation, 61-120 = cross-validation),
-## n = 16,000, gender covariate, right-skew latent distribution (lambda > 0,
-## bounded from below), which is the direction implied by the misfit pattern
-## of the normal model in the original analysis (Verhelst, 2009, Figure 1).
-## Fits M0-M5 on both item blocks; saves everything needed for the paper
-## (deviance table, parameter tables, latent moments, predicted raw-score
-## distributions, Pearson X2, parameter correlation matrix).
+## Synthetic replica of the Entreetoets latent regression design (paper,
+## Section 6). The design follows the original analysis (Verhelst, 2009) as
+## closely as the available information allows:
+##   - 60 items, with the integer discriminations and the CML difficulty
+##     estimates of the first 60 arithmetic items (N.D. Verhelst, personal
+##     communication, December 2026);
+##   - 8,156 boys and 7,938 girls, the group sizes of the original analysis;
+##   - group-specific right-skew latent distributions with the skewness
+##     estimates of the original analysis (lambda = 0.1118 for boys, 0.1782
+##     for girls), and locations and scales close to the original estimates.
+## The latent scale is the one in which the discriminations are the integers
+## 2-7; multiply theta by their geometric mean (4.097) to obtain the metric
+## of the moment table in the paper (mean and variance close to 1).
+## Fits M0-M5; saves everything needed for the paper (deviance table,
+## parameter tables, latent moments, predicted raw-score distributions,
+## Pearson X2, parameter correlation matrix).
 ## Run: Rscript replica_entreetoets.R      (writes replica_results.rds,
 ##      entreetoets_fake.csv and entreetoets_fake_items.csv)
 ## --------------------------------------------------------------------------
 source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "bcm.R"))
 
-set.seed(2009)
-
 ## ---- design ---------------------------------------------------------------
-n      <- 16000L
-kblock <- 60L
-alpha  <- sample(1:4, 2 * kblock, replace = TRUE, prob = c(.2, .35, .3, .15))
-delta  <- c(seq(-2.5, 2.5, length.out = kblock)[sample(kblock)],
-            seq(-2.5, 2.5, length.out = kblock)[sample(kblock)])
-## truth: median regression a = 1.0 + 0.10 * girl; group scales/skews
-beta_t <- c(1.00, 0.10)
-## The sizes of lambda and of the group difference in b are chosen so that the
-## misfit of the normal model is of the same order as in the original analysis
-## (LR of M5 against M0 about 300; Pearson X2 of M0 a few hundred).
-b_t    <- c(1.03, 0.97)     # boys, girls
-lam_t  <- c(0.17, 0.06)     # boys, girls  (skew to the right)
+alpha <- c(
+  2, 5, 4, 4, 5, 3, 4, 6, 5, 7, 4, 6, 3, 4, 6, 4, 3, 6, 5, 5, 5, 2, 5,
+  4, 5, 5, 5, 4, 4, 3, 3, 5, 6, 6, 3, 4, 3, 4, 3, 4, 5, 3, 4, 4, 4, 6,
+  2, 5, 5, 3, 4, 4, 4, 5, 5, 3, 3, 4, 4, 4)
+delta <- c(
+  0.224, -0.052, -0.171, -0.278, 0.156, -0.318, 0.224, 0.088, -0.051,
+  -0.028, 0.071, -0.019, -0.005, 0.080, -0.180, 0.039, 0.127, 0.169,
+  0.243, 0.140, 0.119, -0.496, 0.100, 0.125, -0.061, 0.057, 0.091,
+  -0.255, -0.166, 0.230, -0.479, -0.100, -0.032, -0.267, -0.210, 0.021,
+  0.389, 0.088, -0.140, -0.117, 0.087, -0.070, 0.326, -0.006, 0.108,
+  -0.008, -0.036, -0.117, 0.024, -0.211, -0.030, 0.030, 0.095, 0.082,
+  -0.073, 0.086, -0.054, 0.135, 0.179, 0.092)
+kblock <- length(alpha)                 # 60 items
+ng_t   <- c(8156L, 7938L)               # boys, girls
+n      <- sum(ng_t)
+## truth: median regression a = 0.28 - 0.10 * girl; group scales and skews
+beta_t <- c(0.28, -0.10)
+b_t    <- c(0.25, 0.23)                 # boys, girls
+lam_t  <- c(0.1118, 0.1782)             # boys, girls  (skew to the right)
 
-dat <- sim_bcm_data(n, alpha, delta, beta_t, b_t, lam_t, pgirl = 0.493,
-                    seed = 20090115)
+dat <- sim_bcm_data(n, alpha, delta, beta_t, b_t, lam_t,
+                    x1 = rep(0:1, ng_t), seed = 20090115)
 X   <- rbind(c(1, 0), c(1, 1))
-wg  <- c(mean(dat$x1 == 0), mean(dat$x1 == 1))
+wg  <- ng_t / n
 
 ## ---- save the synthetic data set for distribution ------------------------
 ## entreetoets_fake.csv: one row per simulated student -- id, girl (0/1),
-## the 120 item responses (items 1-60 = estimation block, 61-120 =
-## cross-validation block) and the generating latent value theta_true.
-## entreetoets_fake_items.csv: block, discrimination alpha and difficulty
-## delta of each item (treated as known in the fits).
+## the 60 item responses and the generating latent value theta_true.
+## entreetoets_fake_items.csv: discrimination alpha and difficulty delta of
+## each item (treated as known in the fits).
 here <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)))
-Yd <- as.data.frame(dat$Y); names(Yd) <- sprintf("i%03d", seq_len(2 * kblock))
+Yd <- as.data.frame(dat$Y); names(Yd) <- sprintf("i%02d", seq_len(kblock))
 write.csv(data.frame(id = seq_len(n), girl = dat$x1, Yd,
                      theta_true = round(dat$theta, 6)),
           file.path(here, "entreetoets_fake.csv"), row.names = FALSE, quote = FALSE)
-write.csv(data.frame(item = sprintf("i%03d", seq_len(2 * kblock)),
-                     block = rep(c("estimation", "crossvalidation"), each = kblock),
-                     alpha = alpha, delta = round(delta, 6)),
+write.csv(data.frame(item = sprintf("i%02d", seq_len(kblock)),
+                     alpha = alpha, delta = delta),
           file.path(here, "entreetoets_fake_items.csv"), row.names = FALSE, quote = FALSE)
 
-blocks <- list(est = 1:kblock, xval = kblock + 1:kblock)
+blocks <- list(est = 1:kblock)
 models <- c("M0", "M1", "M2", "M3", "M4", "M5")
 
 results <- list(truth = list(beta = beta_t, b = b_t, lambda = lam_t,
@@ -67,7 +78,7 @@ for (bl in names(blocks)) {
     cat(sprintf("[%s] fitting %s ...\n", bl, m))
     t0 <- proc.time()[3]
     fits[[m]] <- fit_bcm(X, freq, al, de, model = m, nq = 180L,
-                         hessian = (m %in% c("M2", "M5")))
+                         hessian = TRUE)
     cat(sprintf("      logLik = %.2f  (%.1fs, converged: %s)\n",
                 fits[[m]]$loglik, proc.time()[3] - t0, fits[[m]]$converged))
   }
@@ -113,11 +124,22 @@ for (bl in names(results$blocks)) {
   cat("deviance differences from M0:\n")
   print(round(r$deviance_diff, 1))
   cat("latent moments:\n"); print(round(r$latent_moments, 3))
+  gm <- exp(mean(log(alpha)))
+  cat("latent moments in the metric of the paper (geometric mean alpha = 1):\n")
+  print(round(sweep(r$latent_moments, 2, c(gm, gm^2), "*"), 3))
+  sc <- rep(seq_along(r$obs_raw_total) - 1, r$obs_raw_total)
+  cat(sprintf("raw scores: mean %.2f, skewness %.3f\n", mean(sc),
+              mean((sc - mean(sc))^3) / sd(sc)^3))
   cat(sprintf("Pearson X2: M0 = %.1f, M5 = %.1f\n",
               r$pearson_x2["M0"], r$pearson_x2["M5"]))
   cat("M5 estimates:\n")
   print(round(rbind(est = r$fits$M5$par, se = r$fits$M5$se), 4))
-  cat("M2 max |param corr|:",
-      round(max(abs(r$fits$M2$pcor[upper.tri(r$fits$M2$pcor)])), 3), "\n")
+  for (m in c("M2", "M5")) {
+    cat(m, "parameter correlations:\n"); print(round(r$fits[[m]]$pcor, 2))
+    cat(m, "max |param corr|:",
+        round(max(abs(r$fits[[m]]$pcor[upper.tri(r$fits[[m]]$pcor)])), 3), "\n")
+  }
+  cat("SE(beta0) M0..M5:",
+      round(vapply(r$fits, function(f) f$se[1], numeric(1)), 5), "\n")
 }
 cat("\nDONE\n")

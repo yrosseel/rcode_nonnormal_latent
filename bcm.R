@@ -291,9 +291,9 @@ predicted_raw <- function(fit, nq = 96L) {
 
 ## ===== data simulation =====================================================
 sim_bcm_data <- function(n, alpha, delta, beta, bg, lg, pgirl = 0.493,
-                         seed = NULL) {
+                         seed = NULL, x1 = NULL) {
   if (!is.null(seed)) set.seed(seed)
-  x1  <- rbinom(n, 1L, pgirl)
+  if (is.null(x1)) x1 <- rbinom(n, 1L, pgirl)   # x1 given: fixed group sizes
   z   <- rnorm(n)
   a   <- beta[1] + beta[2] * x1
   th  <- numeric(n)

@@ -264,11 +264,11 @@ ccS <- compute_c(grp2, beta = c(0.5, 0.25), b = 1, alS, dlS, grid)
 cat(sprintf("  c = %.4f  (size of nominal 5%% test: %.4f)  Itilde_l = %.4f\n",
     ccS$c, pchisq(qchisq(.95, 1) / ccS$c, 1, lower.tail = FALSE), ccS$Itil_l))
 
-cat("\n== Application design (k = 60 weighted, replica items 1-60, gender) ==\n")
+cat("\n== Application design (k = 60 weighted, replica items, gender) ==\n")
 rep60 <- readRDS(file.path(here, "replica_results.rds"))$truth
-alA <- rep60$alpha[1:60]; dlA <- rep60$delta[1:60]
-grpA <- list(list(x = c(1, 0), wt = 0.507), list(x = c(1, 1), wt = 0.493))
-ccA <- compute_c(grpA, beta = c(1.0, 0.1), b = 1, alA, dlA, grid)
+alA <- rep60$alpha; dlA <- rep60$delta
+grpA <- list(list(x = c(1, 0), wt = rep60$wg[1]), list(x = c(1, 1), wt = rep60$wg[2]))
+ccA <- compute_c(grpA, beta = rep60$beta, b = mean(rep60$b), alA, dlA, grid)
 cat(sprintf("  c = %.4f  (size of nominal 5%% test: %.4f)  Itilde_l = %.4f\n",
     ccA$c, pchisq(qchisq(.95, 1) / ccA$c, 1, lower.tail = FALSE), ccA$Itil_l))
 

@@ -84,13 +84,14 @@ rrds <- file.path(here, "replica_results.rds")
 if (file.exists(rrds)) {
   res <- readRDS(rrds)
 
-  ## ---- score distributions (estimation block) ----
+  ## ---- score distributions ----
   r <- res$blocks$est
   ks <- length(r$obs_raw_total) - 1L
   pdf(file.path(figdir, "fig_scoredist.pdf"), width = 9, height = 3.8)
   op <- par(mfrow = c(1, 2), mar = c(3.4, 3.6, 2.2, 0.8), mgp = c(2.2, 0.7, 0))
   for (m in c("M0", "M5")) {
     plot(0:ks, r$obs_raw_total, type = "s", lwd = 1, col = "black",
+         ylim = c(0, 1.05 * max(r$obs_raw_total, unlist(r$pred_raw))),
          xlab = "raw score", ylab = "frequency",
          main = sprintf("%s  (Pearson X2 = %.1f)", m, r$pearson_x2[m]))
     lines(0:ks, r$pred_raw[[m]], col = "red", lwd = 2)
@@ -100,23 +101,20 @@ if (file.exists(rrds)) {
   par(op); dev.off()
   cat("fig_scoredist.pdf written\n")
 
-  ## ---- deviance plot (both blocks) ----
-  pdf(file.path(figdir, "fig_deviances.pdf"), width = 7.6, height = 4.2)
-  op <- par(mfrow = c(1, 2), mar = c(2.6, 3.6, 2.2, 0.8), mgp = c(2.2, 0.7, 0))
+  ## ---- deviance plot ----
+  pdf(file.path(figdir, "fig_deviances.pdf"), width = 4.6, height = 4.2)
+  op <- par(mar = c(1.2, 3.6, 0.8, 0.8), mgp = c(2.2, 0.7, 0))
   ## partial order edges (1-df nested pairs)
   edges <- rbind(c("M0","M1"), c("M0","M2"), c("M2","M3"), c("M2","M4"),
                  c("M1","M4"), c("M3","M5"), c("M4","M5"))
   xpos  <- c(M0 = 1.5, M1 = 2.2, M2 = 1.2, M3 = 1.0, M4 = 2.0, M5 = 1.6)
-  for (bl in c("est", "xval")) {
-    dv <- res$blocks[[bl]]$deviance_diff
-    plot(NA, xlim = c(0.6, 2.6), ylim = c(-30, max(dv) * 1.12),
-         xaxt = "n", xlab = "", ylab = "deviance difference from M0",
-         main = if (bl == "est") "items 1-60" else "items 61-120")
-    for (e in seq_len(nrow(edges)))
-      lines(xpos[edges[e, ]], dv[edges[e, ]], col = "red")
-    points(xpos[names(dv)], dv, pch = 15, col = "red")
-    text(xpos[names(dv)], dv, names(dv), pos = 3, cex = 0.85)
-  }
+  dv <- res$blocks$est$deviance_diff
+  plot(NA, xlim = c(0.6, 2.6), ylim = c(-30, max(dv) * 1.12),
+       xaxt = "n", xlab = "", ylab = "deviance difference from M0")
+  for (e in seq_len(nrow(edges)))
+    lines(xpos[edges[e, ]], dv[edges[e, ]], col = "red")
+  points(xpos[names(dv)], dv, pch = 15, col = "red")
+  text(xpos[names(dv)], dv, names(dv), pos = 3, cex = 0.85)
   par(op); dev.off()
   cat("fig_deviances.pdf written\n")
 } else cat("replica_results.rds not found -- skipping score/deviance figures\n")
